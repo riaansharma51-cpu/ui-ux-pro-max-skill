@@ -10,7 +10,8 @@
     "prestart": "npm ci --no-audit --no-fund",
     "start": "node --env-file-if-exists=.env node_modules/vite/bin/vite.js preview projects/pairprep --host 127.0.0.1 --open",
     "prepublish:netlify": "npm ci --no-audit --no-fund",
-    "publish:netlify": "npx --yes netlify-cli deploy --build --prod"
+    "publish:netlify": "npx --yes netlify-cli deploy --build --prod",
+    "setup:env": "node scripts/setup-env.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.2.0",
