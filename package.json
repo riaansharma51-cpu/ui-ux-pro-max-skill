@@ -1,0 +1,28 @@
+{
+  "name": "pairprep-study-room",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite projects/pairprep --host 0.0.0.0",
+    "build": "vite build projects/pairprep",
+    "preview": "vite preview projects/pairprep --host 0.0.0.0",
+    "test": "node --test projects/pairprep/tests/*.test.mjs",
+    "prestart": "npm ci --no-audit --no-fund",
+    "start": "node --env-file-if-exists=.env node_modules/vite/bin/vite.js preview projects/pairprep --host 127.0.0.1 --open",
+    "prepublish:netlify": "npm ci --no-audit --no-fund",
+    "publish:netlify": "npx --yes netlify-cli deploy --build --prod"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.2.0",
+    "@fontsource-variable/outfit": "^5.2.0",
+    "@neondatabase/serverless": "^1.0.2",
+    "emoji-picker-react": "^4.12.0",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "vite": "^6.4.1"
+  }
+}

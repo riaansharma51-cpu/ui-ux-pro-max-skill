@@ -1,5 +1,7 @@
 # [UI UX Pro Max](https://uupm.cc)
 
+**New example app:** [PairPrep — private two-person CBSE study room and Netlify setup](projects/pairprep/README.md).
+
 <p align="center">
   <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.az.md">🇦🇿 Azərbaycanca</a> |
   <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.ar.md">🇸🇦 العربية</a> |

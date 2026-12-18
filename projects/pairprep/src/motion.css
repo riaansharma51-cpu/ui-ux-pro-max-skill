@@ -1,0 +1,253 @@
+/* Keep motion brief and local: polling and timer ticks do not remount cards. */
+:root {
+  --ease-room: cubic-bezier(0.22, 0.72, 0.23, 1);
+  --lift-shadow: 0 6px 16px -8px #67455860;
+}
+button {
+  touch-action: manipulation;
+  transition:
+    transform 190ms var(--ease-room),
+    box-shadow 190ms var(--ease-room),
+    background-color 160ms,
+    border-color 160ms,
+    color 160ms,
+    opacity 160ms;
+}
+button:hover:not(:disabled) {
+  filter: none;
+}
+button:focus-visible {
+  outline: 3px solid #82578a;
+  outline-offset: 3px;
+}
+.start,
+.send {
+  background: linear-gradient(135deg, #675068, #483746);
+  color: #fff9fa;
+  border: 1px solid #493547;
+  box-shadow:
+    inset 0 1px #fff3,
+    0 3px 8px #52384926;
+}
+.start {
+  min-height: 44px;
+  border-radius: 13px;
+  letter-spacing: 0.12px;
+}
+.start:disabled,
+.send:disabled {
+  box-shadow: none;
+  opacity: 0.55;
+}
+.browseTrigger,
+.secondary,
+.packSwitch button,
+.anyChoice {
+  border-radius: 11px;
+  box-shadow:
+    inset 0 1px #fff9,
+    0 2px 4px #70516a0c;
+}
+.packSwitch {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin: 8px 0 10px;
+}
+.packSwitch button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 9px;
+  font-weight: 600;
+  font-size: 12px;
+  color: #64505e;
+  border: 1px solid #d9cbd1;
+  background: #fffcf9;
+}
+.packSwitch button[aria-pressed="true"] {
+  background: #62465b;
+  color: white;
+  border-color: #62465b;
+  box-shadow: 0 3px 7px #69506524;
+}
+.packSummary {
+  color: #544353;
+  font-weight: 650;
+  font-size: 13px;
+}
+.packSummary span {
+  color: #746774;
+  font-weight: 450;
+}
+.packShelf .gifs {
+  gap: 8px;
+  margin: 8px 0 12px;
+  padding: 3px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.packShelf .gifs:empty {
+  display: none;
+}
+.gifs button {
+  overflow: hidden;
+  background: #fffcf9;
+  border: 1px solid #e2d4da;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px #55394c0d;
+}
+.gifs picture,
+.gifmsg picture {
+  display: block;
+}
+.gifs button img {
+  height: auto;
+  aspect-ratio: 1.5;
+  border-radius: 0;
+  margin-bottom: 0;
+}
+.gifs button span {
+  display: block;
+  padding: 6px 7px;
+  font-weight: 550;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(
+      .secondary,
+      .browseTrigger,
+      .packSwitch button,
+      .topicChips button,
+      .stickerPack button,
+      .gifs button,
+      .course,
+      .start,
+      .send
+    ):hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: var(--lift-shadow);
+    border-color: #bd9fb1;
+  }
+  .start:hover:not(:disabled),
+  .send:hover:not(:disabled) {
+    background: #543c51;
+  }
+  :is(.iconbtn, .arrow, .bookmark, .gifbtn):hover:not(:disabled) {
+    background-color: #ebe1e9;
+    transform: translateY(-1px);
+  }
+}
+button:active:not(:disabled):not(:root) {
+  transform: scale(0.975);
+  transition-duration: 75ms;
+}
+@keyframes room-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(9px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sheet-out {
+  to {
+    opacity: 0;
+    transform: translateY(5px) scale(0.99);
+  }
+}
+@keyframes veil-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .panel,
+  .deckBlank,
+  .question,
+  .msg,
+  .newDeck > .field,
+  .packShelf .gifs,
+  .selectedMark {
+    animation: room-rise 250ms var(--ease-room) backwards;
+  }
+  dialog[open] {
+    animation: sheet-in 210ms var(--ease-room) both;
+  }
+  dialog[open]::backdrop {
+    animation: veil-in 180ms ease-out both;
+  }
+  dialog[data-leaving] {
+    animation: sheet-out 145ms ease-in both;
+    pointer-events: none;
+  }
+  dialog[data-leaving]::backdrop {
+    animation: veil-in 145ms ease-in reverse both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button:is(:hover, :active):not(:disabled):not(:root) {
+    transform: none;
+  }
+}
+/* Match the React Bits highlight to the existing controls and keep keyboard focus distinct. */
+.star-border:focus-visible {
+  outline: 3px solid #82578a;
+  outline-offset: 3px;
+}
+.star-border.send {
+  padding: 0;
+  flex-shrink: 0;
+}
+.star-border.nextAction {
+  padding: 0 10px;
+  color: #483340;
+  background: #fff5ed;
+}
+.star-border:is(.enterButton, .start):not(:disabled) {
+  background: linear-gradient(112deg, #69465e, #50374c 72%, #694a54);
+  box-shadow:
+    inset 0 1px #ffffff28,
+    0 4px 12px -6px #57384cb0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .entryStory,
+  .entryCard,
+  .subjectRail .course {
+    animation: room-rise 340ms var(--ease-room) backwards;
+  }
+  .entryCard,
+  .subjectRail .course:nth-child(3) {
+    animation-delay: 45ms;
+  }
+  .subjectRail .course:nth-child(2) {
+    animation-delay: 25ms;
+  }
+  .subjectRail .course:nth-child(4) {
+    animation-delay: 65ms;
+  }
+  .subjectRail .course:nth-child(5) {
+    animation-delay: 85ms;
+  }
+  .enterButton svg,
+  .nextAction svg {
+    transition: transform 180ms var(--ease-room);
+  }
+  :is(.enterButton, .nextAction):is(:hover, :focus-visible):not(:disabled) svg {
+    transform: translateX(2px);
+  }
+}
