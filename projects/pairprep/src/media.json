@@ -1,0 +1,120 @@
+{
+  "stickers": [
+    {
+      "id": "open-book",
+      "title": "One more chapter",
+      "emoji": "📖"
+    },
+    {
+      "id": "globe-showing-asia-australia",
+      "title": "Around the world",
+      "emoji": "🌏"
+    },
+    {
+      "id": "microscope",
+      "title": "Lab time",
+      "emoji": "🔬"
+    },
+    {
+      "id": "triangular-ruler",
+      "title": "Perfect angle",
+      "emoji": "📐"
+    },
+    {
+      "id": "robot",
+      "title": "Beep boop!",
+      "emoji": "🤖"
+    },
+    {
+      "id": "light-bulb",
+      "title": "Aha!",
+      "emoji": "💡"
+    },
+    {
+      "id": "rocket",
+      "title": "Let’s go!",
+      "emoji": "🚀"
+    },
+    {
+      "id": "bullseye",
+      "title": "Nailed it",
+      "emoji": "🎯"
+    },
+    {
+      "id": "hourglass-not-done",
+      "title": "Focus time",
+      "emoji": "⏳"
+    },
+    {
+      "id": "party-popper",
+      "title": "We did it",
+      "emoji": "🎉"
+    },
+    {
+      "id": "hot-beverage",
+      "title": "Quick break",
+      "emoji": "☕"
+    },
+    {
+      "id": "seedling",
+      "title": "Keep growing",
+      "emoji": "🌱"
+    },
+    {
+      "id": "brain",
+      "title": "Big brain",
+      "emoji": "🧠"
+    },
+    {
+      "id": "books",
+      "title": "Book club",
+      "emoji": "📚"
+    },
+    {
+      "id": "star",
+      "title": "Gold star",
+      "emoji": "⭐"
+    },
+    {
+      "id": "sparkles",
+      "title": "Nice work",
+      "emoji": "✨"
+    },
+    {
+      "id": "pencil",
+      "title": "Taking notes",
+      "emoji": "✏️"
+    },
+    {
+      "id": "trophy",
+      "title": "Great session",
+      "emoji": "🏆"
+    }
+  ],
+  "gifs": [
+    ["study-cat", "Study mode", "Study club"],
+    ["stars", "You got this!", "Study club"],
+    ["break", "Study break", "Study club"],
+    ["robot", "Beep boop!", "Study club"],
+    ["light-bulb", "Aha!", "Study club"],
+    ["rocket", "Let’s go!", "Study club"],
+    ["bullseye", "Nailed it", "Study club"],
+    ["hourglass-not-done", "Focus time", "Study club"],
+    ["party-popper", "We did it", "Study club"],
+    ["hot-beverage", "Quick break", "Study club"],
+    ["seedling", "Keep growing", "Study club"],
+    ["brain", "Big brain", "Study club"],
+    ["packs/love-letter", "A note for you", "Love notes"],
+    ["packs/blown-kiss", "Sending kisses", "Love notes"],
+    ["packs/tied-heart", "My heart is yours", "Love notes"],
+    ["packs/love-bloom", "Just because", "Love notes"],
+    ["packs/heart-hands", "Love you", "Love notes"],
+    ["packs/heart-spark", "You make me glow", "Love notes"],
+    ["packs/closer", "A little closer", "Better together"],
+    ["packs/coffee-date", "Coffee for two", "Better together"],
+    ["packs/sun-moon", "My sun & moon", "Better together"],
+    ["packs/cat-date", "Purrfect pair", "Better together"],
+    ["packs/sweet-pair", "Better with you", "Better together"],
+    ["packs/orbit", "Always you", "Better together"]
+  ]
+}

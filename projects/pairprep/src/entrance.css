@@ -1,0 +1,332 @@
+.entrance {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  padding: 0 max(5vw, calc((100vw - 1320px) / 2));
+  display: flex;
+  flex-direction: column;
+  color: #352e33;
+  background:
+    linear-gradient(
+      112deg,
+      rgba(255, 247, 238, 0.81),
+      rgba(255, 244, 241, 0.54) 43%,
+      rgba(239, 231, 248, 0.26) 72%
+    ),
+    url("/alpenglow.jpg") 61% center/cover no-repeat,
+    #eddae1;
+}
+.entryBar {
+  height: 86px;
+  border-bottom: 1px solid #fff9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.entryTag,
+.entryCardTop small,
+.entrySpecs span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.entryTag {
+  padding: 8px 13px;
+  border: 1px solid #fff9;
+  border-radius: 99px;
+  background: #fff9;
+  font-size: 12px;
+  backdrop-filter: blur(14px);
+}
+.entryTag i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #788d65;
+}
+.entryMain {
+  margin: auto;
+  width: 100%;
+  max-width: 1050px;
+  display: grid;
+  grid-template-columns: 1.22fr 1fr;
+  gap: clamp(34px, 7vw, 116px);
+  align-items: center;
+  padding: 60px 0 76px;
+}
+.entryEyebrow,
+.entryCardTop small,
+.entryFooter,
+.pinRow span {
+  letter-spacing: 1.6px;
+  font-size: 10px;
+  font-weight: 700;
+}
+.entryEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #775a49;
+}
+.entryEyebrow i {
+  width: 25px;
+  height: 2px;
+  background: #b18161;
+}
+.entryStory h1 {
+  font-size: clamp(45px, 5.4vw, 83px);
+  line-height: 1.05;
+  letter-spacing: -3.7px;
+  font-weight: 550;
+  margin: 15px 0 20px;
+}
+.entryStory h1 em {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -3px;
+  color: #705064;
+}
+.entryStory p {
+  max-width: 390px;
+  color: #584953;
+  font-size: 16px;
+  line-height: 1.65;
+}
+.entrySpecs {
+  margin-top: 29px;
+  display: flex;
+  gap: 9px;
+}
+.entrySpecs span {
+  font-size: 12px;
+  color: #5a4b50;
+  background: #fffbf49e;
+  backdrop-filter: blur(12px);
+  border: 1px solid #fff9;
+  padding: 7px 11px;
+  border-radius: 9px;
+}
+.entrySpecs svg {
+  width: 15px;
+  height: 15px;
+}
+.entryCard {
+  background: linear-gradient(145deg, #fffcf4db, #fff8f6b8);
+  border: 1px solid #fffffff0;
+  border-radius: 24px;
+  box-shadow:
+    0 20px 55px -26px #5c384e88,
+    inset 0 1px 1px #fff;
+  backdrop-filter: blur(24px) saturate(115%);
+  padding: clamp(25px, 3vw, 42px);
+}
+.entryCardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+.entryKey {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #f7e9ce, #efdaba);
+  color: #896a47;
+  border: 1px solid #dec6a5;
+  border-radius: 15px;
+}
+.entryCardTop small {
+  font-size: 9px;
+  letter-spacing: 1.25px;
+  color: #71646b;
+}
+.entryCard h2 {
+  font-size: clamp(30px, 2.7vw, 40px);
+  letter-spacing: -1.55px;
+  font-weight: 540;
+  line-height: 1.16;
+}
+.entryCard h2 span {
+  color: #b48256;
+}
+.entryCard > p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #746570;
+  margin: 9px 0 22px;
+}
+.entryCard form label {
+  font-size: 12px;
+  font-weight: 650;
+}
+.pinRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fffaf5d9;
+  margin: 7px 0 13px;
+  border: 1px solid #cdbfc4;
+  border-radius: 10px;
+  padding: 0 13px;
+  color: #84737e;
+}
+.pinRow:focus-within {
+  border-color: #976c91;
+  outline: 2px solid #a983a430;
+}
+.pinRow input {
+  height: 47px;
+  min-width: 0;
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  letter-spacing: 8px;
+  color: #51424a;
+  font-size: 20px;
+}
+.pinRow span {
+  font-size: 9px;
+  letter-spacing: 1.2px;
+}
+.enterButton {
+  width: 100%;
+  min-height: 46px;
+  background: #3e313a;
+  color: #fff9f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.entryCardFoot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-top: 1px solid #79677528;
+  margin-top: 22px;
+  padding-top: 16px;
+  color: #786973;
+  font-size: 11px;
+}
+.entryError {
+  font-size: 13px;
+  color: #893f3a;
+  margin: 5px 0 10px;
+}
+.entryFooter {
+  padding: 17px 0 21px;
+  border-top: 1px solid #fff9;
+  color: #5d485a;
+  display: flex;
+  justify-content: space-between;
+}
+.entryFooter span:last-child {
+  font-weight: 450;
+  letter-spacing: 0;
+  font-size: 12px;
+}
+.entryFooter i {
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: #9a7386;
+}
+.extractNote {
+  font-size: 11px;
+  color: #695567;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 0;
+}
+.extractSource {
+  font-size: 11px;
+  color: #6f546a;
+  display: block;
+  margin-top: 8px;
+}
+.entryFooter {
+  background: transparent;
+}
+@media (max-width: 760px) {
+  .entryMain {
+    max-width: 495px;
+    grid-template-columns: 1fr;
+    gap: 23px;
+    padding: 26px 0;
+  }
+  .entryStory h1 {
+    font-size: 43px;
+    letter-spacing: -2px;
+    line-height: 1.06;
+    margin: 9px 0;
+  }
+  .entryStory h1 br {
+    display: none;
+  }
+  .entryStory h1 em {
+    margin-left: 0.14em;
+    letter-spacing: -2px;
+  }
+  .entryStory p {
+    font-size: 13px;
+  }
+  .entrySpecs {
+    display: none;
+  }
+  .entryBar {
+    height: 63px;
+  }
+  .entryCard {
+    padding: 22px;
+  }
+  .entryCardTop {
+    margin-bottom: 14px;
+  }
+  .entryFooter {
+    font-size: 8px;
+  }
+  .entryTag {
+    font-size: 10px;
+  }
+  .entryStory h1 em {
+    display: block;
+    margin-left: 0;
+  }
+}
+@media (max-height: 650px) and (min-width: 761px) {
+  .entryMain {
+    padding: 24px 0;
+  }
+  .entryBar {
+    height: 62px;
+  }
+}
+.entryMain > * {
+  min-width: 0;
+}
+.pinRow input {
+  width: 0;
+}
+.entryStory h1 em {
+  font-style: italic;
+  font-synthesis: style;
+}
+@media (min-width: 761px) {
+  .entryStory h1 em {
+    white-space: nowrap;
+    font-size: 0.88em;
+    letter-spacing: -0.055em;
+  }
+}
+@media (max-width: 760px) {
+  .entryMain {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
