@@ -67,7 +67,7 @@ async function request(body, before) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(body),
         }
-      : { cache: "no-store" },
+      : { cache: "no-store", signal: AbortSignal.timeout(15000) },
   );
   if (!r.headers.get("content-type")?.includes("application/json")) {
     throw Error("Room service is unavailable. Please try again.");
@@ -134,6 +134,7 @@ function Modal({ title, close, children, wide = false }) {
 function App() {
   const [data, setData] = useState(initial),
     [mode, setMode] = useState("loading"),
+    [syncFailed, setSyncFailed] = useState(false),
     [expanded, setExpanded] = useState(false),
     [modal, M] = useState(""),
     [text, T] = useState(""),
@@ -181,7 +182,10 @@ function App() {
   const accept = (v) => {
     chooseSubject("");
     chooseFocus("");
+    setSyncFailed(false);
     if (v.locked) {
+      version.current++;
+      T(""); K(""); H(""); A("");
       setMode("locked");
       M("");
       setData(initial());
@@ -207,13 +211,16 @@ function App() {
   useEffect(() => {
     if (mode !== "live") return;
     let active = true;
-    const t = setInterval(async () => {
-      if (mutating.current || document.hidden) return;
+    let reading = false;
+    const refresh = async () => {
+      if (reading || mutating.current || document.hidden) return;
+      reading = true;
       const v = version.current;
       try {
         const next = await request();
         if (active && v === version.current && !mutating.current) {
-          if (next.locked) accept(next);
+          setSyncFailed(false);
+          if (next.locked || next.seat !== seat) accept(next);
           else
             setData((old) => ({
               ...next,
@@ -226,14 +233,19 @@ function App() {
             }));
         }
       } catch (e) {
-        if (active) E(e.message);
-      }
-    }, 3000);
+        if (active && v === version.current) setSyncFailed(true);
+      } finally { reading = false; }
+    };
+    const t = setInterval(refresh, 3000);
+    document.addEventListener("visibilitychange", refresh);
+    window.addEventListener("online", refresh);
     return () => {
       active = false;
       clearInterval(t);
+      document.removeEventListener("visibilitychange", refresh);
+      window.removeEventListener("online", refresh);
     };
-  }, [mode]);
+  }, [mode, seat]);
   useEffect(() => {
     if (!deck.ends) return;
     const t = setInterval(() => N(Date.now()), 250);
@@ -367,6 +379,7 @@ function App() {
   const scrollHistory = async () => {
     try {
       const v = await request(null, chat[0].id);
+      if (v.locked || v.seat !== seat) { accept(v); return; }
       if (!v.chat?.length) {
         O(true);
         return;
@@ -943,7 +956,7 @@ function App() {
           </span>
           <button onClick={showInfo}>
             <i className="dot" />
-            {data.preview ? "Shared preview" : "Room connected"}
+            {syncFailed ? "Connection interrupted · retrying" : data.preview ? "Shared preview" : "Database connected"}
           </button>
         </footer>
       </main>
@@ -955,6 +968,9 @@ function App() {
               ? "Preview data is shared between devices and resets when the server restarts."
               : "A seat code is required to access this chat."}
           </p>
+          <p className="muted" role="status">{syncFailed
+            ? "Room updates paused. Reconnecting automatically…"
+            : data.preview ? "Signed in · temporary preview database" : "Signed in · shared database read confirmed"}</p>
           {names.map((n, i) => (
             <div className="member" key={i}>
               <Avatar seat={i} size="medium" />
@@ -971,8 +987,7 @@ function App() {
               onClick={async () => {
                 try {
                   await request({ action: "logout" });
-                  setData(initial());
-                  setMode("locked");
+                  accept({locked:true});
                   E("");
                   T("");
                   K("");

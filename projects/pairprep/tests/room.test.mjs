@@ -171,3 +171,28 @@ test("demo, two authenticated seats, PostgreSQL persistence and shared practice"
     await db.close();
   }
 });
+
+test('preview requires a valid session; production never falls back on database failure', async () => {
+  const db = new PGlite(), env = process.env.DATABASE_URL;
+  const req = (body) => new Request('https://example.test/api/room', body ? {method:'POST',body:JSON.stringify(body)} : {});
+  try {
+    delete process.env.DATABASE_URL;
+    const preview = createRoomHandler(undefined, undefined, adapter(db));
+    for (const action of [undefined,'send','generate','deck','save','hint']) {
+      const r = await preview(req(action && {action}));
+      assert.equal(r.status,401);
+      assert.deepEqual(await r.json(),{locked:true});
+    }
+    const login = await preview(req({action:'login',key:'24'}));
+    assert.equal(login.status,200);
+    const request = req(); request.headers.set('cookie',login.headers.get('set-cookie').split(';')[0]);
+    const state = await (await preview(request)).json();
+    assert.equal(state.preview,true); assert.equal(state.seat,1);
+    process.env.DATABASE_URL = 'configured';
+    const unavailable = createRoomHandler(()=>{throw new Error('unreachable')}, undefined, adapter(db));
+    assert.equal((await unavailable(request)).status,503);
+  } finally {
+    if(env===undefined) delete process.env.DATABASE_URL; else process.env.DATABASE_URL=env;
+    await db.close();
+  }
+});
