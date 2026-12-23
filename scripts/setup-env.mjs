@@ -25,7 +25,7 @@ async function main() {
     const key = await secret('Paste the Gemini API key');
     if (!/^[\w.\-]+$/.test(key)) throw Error('Enter the raw API key without spaces or quotes.');
     const values = {DATABASE_URL: db, GEMINI_API_KEY: key, SESSION_SECRET: randomBytes(32).toString('hex')};
-    const text = config.replace(/^(DATABASE_URL|GEMINI_API_KEY|SESSION_SECRET)=$/gm, (_, k) => `${k}=${values[k]}`);
+    const text = config.replace(/^(?:# )?(DATABASE_URL|GEMINI_API_KEY|SESSION_SECRET)=$/gm, (_, k) => `${k}=${values[k]}`);
     await writeFile(target, text, {mode: 0o600, flag: 'wx'});
     console.log('Created a private .env containing all app variables. Do not upload it to GitHub or share it in a ZIP.');
   } finally { rl.close(); }

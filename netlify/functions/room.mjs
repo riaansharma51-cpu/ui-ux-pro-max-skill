@@ -50,8 +50,8 @@ export function createRoomHandler(
       !preview || process.env.ENABLE_DEMO_GEMINI === "true"
         ? GEMINI_API_KEY
         : undefined;
-    const secret = process.env.SESSION_SECRET || (preview ? tempSecret : "");
-    if (secret.length < 32)
+    let secret = process.env.SESSION_SECRET ?? (preview ? tempSecret : undefined);
+    if (secret !== undefined && secret.length < 32)
       return json(
         {
           error:
@@ -89,12 +89,21 @@ export function createRoomHandler(
             sql`CREATE TABLE IF NOT EXISTS pairprep_generated(id serial PRIMARY KEY, card jsonb NOT NULL, fingerprint text UNIQUE NOT NULL)`,
             sql`INSERT INTO pairprep_deck(id) VALUES(1) ON CONFLICT DO NOTHING`,
             sql`CREATE TABLE IF NOT EXISTS pairprep_saved(seat int, q int, PRIMARY KEY(seat,q))`,
+            // Only needed for installs without an explicit SESSION_SECRET. One row
+            // per room DB, shared by all cold starts. Never included in API data.
+            ...(!secret ? [
+              sql`CREATE TABLE IF NOT EXISTS pairprep_private_session(id int PRIMARY KEY CHECK(id=1), signing_key text NOT NULL)`,
+              sql`INSERT INTO pairprep_private_session(id,signing_key) VALUES(1,${tempSecret}) ON CONFLICT(id) DO NOTHING`,
+              sql`SELECT signing_key FROM pairprep_private_session WHERE id=1`,
+            ] : []),
           ])
           .catch((e) => {
             setup = null;
             throw e;
           });
-        await setup;
+        const initialized = await setup;
+        secret ??= initialized.at(-1)?.[0]?.signing_key;
+        if (typeof secret !== "string" || secret.length < 32) throw new Error("Room session setup failed");
       }
       async function limited(bucket, max, window) {
         const now = Date.now(),

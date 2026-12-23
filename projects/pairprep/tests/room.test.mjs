@@ -34,7 +34,15 @@ test("demo, two authenticated seats, PostgreSQL persistence and shared practice"
     delete process.env.ENABLE_DEMO_GEMINI;
     assert.equal((await call()).status, 503); // Production fails closed without Neon.
     process.env.DATABASE_URL = "test";
+    process.env.SESSION_SECRET = "too short";
     assert.equal((await call()).status, 503);
+    delete process.env.SESSION_SECRET;
+    const first = await call({action:"login",key:"11"});
+    assert.equal(first.status, 200);
+    const cookie = first.headers.get("set-cookie").split(";")[0];
+    const coldStart = createRoomHandler(()=>adapter(db));
+    assert.equal((await coldStart(new Request("https://example.test/api/room",{headers:{cookie}}))).status,200);
+    assert.equal((await db.query("SELECT id FROM pairprep_private_session")).rows.length,1);
     process.env.SESSION_SECRET = randomBytes(32).toString("hex");
     const keys = ["11", "24"];
     delete process.env.GEMINI_API_KEY;

@@ -15,3 +15,8 @@
   targetPort = 5173
   port = 8888
   framework = "#custom"
+
+# Prompts for private values in Netlify, not public defaults or build output.
+[template.environment]
+  DATABASE_URL = "Paste your fresh Neon pooled connection URI with SSL enabled"
+  GEMINI_API_KEY = "Paste your fresh Gemini API key for original practice questions"

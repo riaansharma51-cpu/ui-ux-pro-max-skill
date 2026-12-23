@@ -26,6 +26,8 @@ For a production-like local run with secrets, copy the root `.env.example` to `.
 
 ## Publish on Netlify
 
+**[Deploy PairPrep on Netlify](https://app.netlify.com/start/deploy?repository=https://github.com/riaansharma51-cpu/ui-ux-pro-max-skill&branch=arena%2F6afcd85e-ui-ux-pro-max-skill)** — authorize the deploy and enter the two private values (Neon connection URI and Gemini API key) directly in Netlify. No terminal or local `.env` is required for this route. Use newly rotated credentials. Build command, publish folder, Functions and API routing are preconfigured. On first use, the server creates its tables and a random session-signing key in your dedicated Neon database. Restrict access to that database, including backups. An explicit `SESSION_SECRET` of at least 32 characters overrides the stored key.
+
 1. Import this repository into Netlify and choose the branch containing PairPrep. Leave **base directory empty**. The checked-in `netlify.toml` sets the build command, publish path, API route and Functions directory. Use a Git-connected build, not drag-and-drop static hosting.
 2. Create a Neon PostgreSQL database. Copy its **connection string** with SSL enabled, not a Neon management API key. Give the database role permission to create tables and read/write their rows; a dedicated database/schema is preferable.
 3. Under **Site configuration → Environment variables**, add the variables below with **Functions** access for the intended deploy context. Use a separate test database for preview deployments if you enable previews. Do not share live database credentials with untrusted preview code.
@@ -35,7 +37,7 @@ For a production-like local run with secrets, copy the root `.env.example` to `.
 | --- | --- |
 | `DATABASE_URL` | Neon Postgres connection string. Required on Netlify. |
 | `ENABLE_DEMO_GEMINI` | Optional explicit opt-in (`true`) for generation without Neon. Requires `GEMINI_API_KEY`. Paid preview generation is limited to the signed-in host. Use on a trusted preview only. The demo limit is 30 requests/hour **per server instance**, not a distributed billing cap. Never expose keys in `VITE_` variables. |
-| `SESSION_SECRET` | Required in production; generate with `openssl rand -hex 32`. Signs sessions independently of either two-digit code. The local preview uses an ephemeral signing secret. |
+| `SESSION_SECRET` | Optional override for the per-database key; generate with `openssl rand -hex 32`. Signs sessions independently of either two-digit code. The local preview uses an ephemeral signing secret. |
 | `SEAT_ONE_NAME`, `SEAT_TWO_NAME` | Optional names; defaults to Arjun and Mira. |
 | `GEMINI_API_KEY` | Required for creating questions and live AI assist. Use a rotated server-side API key from the Gemini project you want charged. Without it, no new questions are available. |
 | `GEMINI_MODEL` | Optional model identifier; defaults to `gemini-3.5-flash`. |
