@@ -32,10 +32,13 @@ test("demo, two authenticated seats, PostgreSQL persistence and shared practice"
     delete process.env.SESSION_SECRET;
     delete process.env.DEMO_REQUIRE_LOGIN;
     delete process.env.ENABLE_DEMO_GEMINI;
-    assert.equal((await call()).status, 503); // Production fails closed without Neon.
-    process.env.DATABASE_URL = "test";
+    assert.equal((await call()).status, 401); // Form is available even without Neon.
+    assert.equal((await call({action:"login",key:"11"})).status,503);
+    process.env.DATABASE_URL="not a connection URI";
+    assert.match((await (await call({action:"login",key:"11"})).json()).error,/raw Neon connection URI/);
+    process.env.DATABASE_URL = "postgresql://test:test@localhost/test";
     process.env.SESSION_SECRET = "too short";
-    assert.equal((await call()).status, 503);
+    assert.equal((await call({action:"login",key:"11"})).status, 503);
     delete process.env.SESSION_SECRET;
     const first = await call({action:"login",key:"11"});
     assert.equal(first.status, 200);
@@ -188,7 +191,7 @@ test('preview requires a valid session; production never falls back on database 
     const request = req(); request.headers.set('cookie',login.headers.get('set-cookie').split(';')[0]);
     const state = await (await preview(request)).json();
     assert.equal(state.preview,true); assert.equal(state.seat,1);
-    process.env.DATABASE_URL = 'configured';
+    process.env.DATABASE_URL = 'postgresql://test:test@localhost/test';
     const unavailable = createRoomHandler(()=>{throw new Error('unreachable')}, undefined, adapter(db));
     assert.equal((await unavailable(request)).status,503);
   } finally {

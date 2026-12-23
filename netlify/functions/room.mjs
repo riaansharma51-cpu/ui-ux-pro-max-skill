@@ -40,6 +40,12 @@ export function createRoomHandler(
       process.env.SEAT_ONE_NAME || "Arjun",
       process.env.SEAT_TWO_NAME || "Mira",
     ];
+    const token = (req.headers.get("cookie") || "").match(
+        /(?:^|; )pairprep=([01])\.(\d+)\.([a-f0-9]{64})(?:;|$)/,
+      );
+    // Opening the sign-in form must not depend on a Neon cold start.
+    if (req.method === "GET" && (!token || +token[2] <= Date.now()))
+      return json({ locked: true }, 401);
     const preview = !DATABASE_URL && !!previewSql;
     if (!DATABASE_URL && !preview)
       return json(
@@ -77,7 +83,16 @@ export function createRoomHandler(
         ? "Secure; SameSite=None; Partitioned"
         : (url.protocol === "https:" ? "Secure; " : "") + "SameSite=Strict";
       const body = req.method === "POST" ? await req.json() : {};
-      const sql = DATABASE_URL ? connect(DATABASE_URL) : previewSql;
+      let sql = previewSql;
+      if (DATABASE_URL) {
+        try {
+          const uri = new URL(DATABASE_URL);
+          if (!["postgres:", "postgresql:"].includes(uri.protocol) || !uri.hostname || !uri.password || /\s|mailto:|[\[\]]/i.test(DATABASE_URL)) throw Error();
+          sql = connect(DATABASE_URL);
+        } catch {
+          return json({error: "Database setup: set DATABASE_URL to the raw Neon connection URI, not a Markdown link or DATABASE_URL= assignment. Redeploy after saving."},503);
+        }
+      }
       {
         setup ??= sql
           .transaction([
@@ -134,9 +149,6 @@ export function createRoomHandler(
           "Set-Cookie": `pairprep=${seat}.${until}.${sign(seat, until)}; Path=/; HttpOnly; ${cookieFlags}; Max-Age=604800`,
         });
       }
-      const token = (req.headers.get("cookie") || "").match(
-        /(?:^|; )pairprep=([01])\.(\d+)\.([a-f0-9]{64})(?:;|$)/,
-      );
       if (
         !token ||
         +token[2] <= Date.now() ||
@@ -320,11 +332,15 @@ export function createRoomHandler(
         saved: saved.map((x) => x.q),
       });
     } catch (e) {
-      console.error("PairPrep room operation failed:", e.name);
+      console.error("PairPrep room operation failed:", e.name, /^[A-Z0-9]{5}$/.test(e.code) ? e.code : "unclassified");
       return json(
         {
           error:
-            "Could not reach the study room. Check the connection and try again.",
+            e.code === "28P01" || e.code === "28000"
+              ? "Neon rejected the database credentials. Update DATABASE_URL in Netlify and redeploy."
+              : e.code === "42501"
+                ? "The database role lacks permission to set up or access the room tables. Check the role in Neon."
+                : "Room service unavailable. Retry sign-in. If it persists, check the Neon connection and the Netlify room function logs.",
         },
         503,
       );

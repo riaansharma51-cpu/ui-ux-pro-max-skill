@@ -11,8 +11,7 @@ import {
 } from "lucide-react";
 import "./entrance.css";
 export default function Entrance({ code, setCode, login, busy, mode, error }) {
-  const loading = mode === "loading",
-    unavailable = mode === "error";
+  const loading = mode === "loading";
   return (
     <div className="entrance">
       <header className="entryBar">
@@ -78,7 +77,7 @@ export default function Entrance({ code, setCode, login, busy, mode, error }) {
                 placeholder="• •"
                 value={code}
                 onChange={(e) => setCode(e.target.value.replace(/[^0-9]/g, ""))}
-                disabled={loading || unavailable || busy}
+                disabled={busy}
                 aria-describedby={error ? "entryError" : undefined}
               />
               <span>2 DIGITS</span>
@@ -88,15 +87,6 @@ export default function Entrance({ code, setCode, login, busy, mode, error }) {
                 {error}
               </p>
             )}
-            {unavailable ? (
-              <ActionButton
-                type="button"
-                onClick={() => location.reload()}
-                className="enterButton"
-              >
-                Retry connection <ArrowRight size={17} />
-              </ActionButton>
-            ) : (
               <ActionButton
                 type="submit"
                 className="enterButton"
@@ -109,7 +99,6 @@ export default function Entrance({ code, setCode, login, busy, mode, error }) {
                     : "Enter study room"}
                 <ArrowRight size={18} />
               </ActionButton>
-            )}
           </form>
           <div className="entryCardFoot">
             <ShieldCheck size={15} />

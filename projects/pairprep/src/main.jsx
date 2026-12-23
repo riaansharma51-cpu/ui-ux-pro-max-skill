@@ -65,6 +65,7 @@ async function request(body, before) {
       ? {
           method: "POST",
           headers: { "Content-Type": "application/json" },
+          ...(body.action === "login" ? {signal: AbortSignal.timeout(20000)} : {}),
           body: JSON.stringify(body),
         }
       : { cache: "no-store", signal: AbortSignal.timeout(15000) },
@@ -261,11 +262,11 @@ function App() {
       scroll.current.scrollTop = scroll.current.scrollHeight;
   }, [chat.at(-1)?.id]);
   useEffect(() => {
-    if (err) {
+    if (err && mode === "live") {
       const t = setTimeout(() => E(""), 6500);
       return () => clearTimeout(t);
     }
-  }, [err]);
+  }, [err, mode]);
   async function act(body) {
     if (mutating.current) return false;
     if (mode === "locked") {
